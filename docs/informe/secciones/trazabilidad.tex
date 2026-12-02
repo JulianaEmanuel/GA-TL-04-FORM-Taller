@@ -1,15 +1,33 @@
 % Responsable: Belinda Betzabeth Toaquiza Zambrano.
-\responsable{Belinda Betzabeth Toaquiza Zambrano}
 
-\pendiente{Consultar los RF vigentes del PFC y sustituir cada marcador por su identificador y una descripción breve de la relación. Ajustar las rutas si cambia el contrato validado.}
+La siguiente tabla relaciona las operaciones del API de Reservas
+y Agenda con los requisitos funcionales del PFC de CLAB.
 
 \begin{tabularx}{\linewidth}{@{}l Y Y@{}}
 \toprule
-\textbf{Método} & \textbf{Ruta propuesta} & \textbf{RF y relación} \\ \midrule
-POST & \texttt{/api/v1/reservas} & \pendiente{RF: creación} \\
-GET & \texttt{/api/v1/reservas} & \pendiente{RF: listado} \\
-GET & \texttt{/api/v1/reservas/\{id\}} & \pendiente{RF: consulta} \\
-GET & \texttt{/api/v1/disponibilidades} & \pendiente{RF: disponibilidad} \\
-PATCH & \texttt{/api/v1/reservas/\{id\}} & \pendiente{RF: cancelación} \\
+\textbf{Método} & \textbf{Ruta} & \textbf{RF y relación} \\ \midrule
+
+POST & \texttt{/api/v1/reservas} &
+RF-05: creación de reservas.
+RF-06: detección de conflictos de horario. \\
+
+GET & \texttt{/api/v1/reservas} &
+RF-05: consulta paginada de reservas. \\
+
+GET & \texttt{/api/v1/reservas/\{id\}} &
+RF-05: consulta individual de una reserva. \\
+
+GET & \texttt{/api/v1/disponibilidades} &
+RF-04: consulta de disponibilidad por laboratorio, fecha y horario.
+RF-11: consideración de bloqueos vigentes. \\
+
+PATCH & \texttt{/api/v1/reservas/\{id\}} &
+RF-05: cancelación de reservas propias, registro del motivo
+y liberación de su ocupación. \\
+
 \bottomrule
 \end{tabularx}
+
+{\footnotesize Fuente:
+\href{https://github.com/Danxxx777/clab-pfc-7a/blob/main/docs/Byron.tex}
+{Requisitos funcionales e historias de usuario del PFC de CLAB}.}
