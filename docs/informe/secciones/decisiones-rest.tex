@@ -1,5 +1,12 @@
-% Responsable: Juliana Romina Emanuel Pino.
 \subsection{Recursos y operaciones REST}
-\responsable{Juliana Romina Emanuel Pino}
 
-\pendiente{Justificar los nombres plurales de los recursos, los métodos HTTP seleccionados, el prefijo /api/v1/ y la paginación del listado. Explicar brevemente cómo estas decisiones responden al dominio de Reservas y Agenda, conforme al contrato final.}
+En CLAB, \texttt{/reservas} representa la colección de reservas de
+laboratorio. El método \texttt{POST} crea una reserva en esa colección y
+\texttt{GET} recupera una página de reservas. El prefijo \texttt{/api/v1}
+identifica la versión del contrato que usa la colección de Postman.
+
+El listado usa \texttt{page} y \texttt{size} para limitar la cantidad de
+resultados por solicitud. La primera página es la 1. Por defecto se
+devuelven hasta 10 reservas y el tamaño máximo es 100. La respuesta incluye
+el total de reservas visibles, de modo que el cliente puede calcular cuántas
+páginas puede solicitar.
