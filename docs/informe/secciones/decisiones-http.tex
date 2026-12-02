@@ -1,5 +1,35 @@
 % Responsable: Humberto Aldair Herrera Barco.
 \subsection{Códigos HTTP, errores y seguridad}
-\responsable{Humberto Aldair Herrera Barco}
 
-\pendiente{Justificar los códigos 200, 201, 400, 404, 500 y 401 según cada operación. Si se usan códigos adicionales, explicar su motivo. Describir los campos reales del esquema común de errores y el uso de Bearer JWT en rutas protegidas.}
+Las respuestas exitosas distinguen lectura y creación. Las consultas
+\texttt{GET /api/v1/reservas}, \texttt{GET /api/v1/reservas/\{id\}} y
+\texttt{GET /api/v1/disponibilidades} responden \textbf{200} con el recurso o
+la colección solicitada; la cancelación mediante
+\texttt{PATCH /api/v1/reservas/\{id\}} también responde 200 con la reserva
+actualizada. \texttt{POST /api/v1/reservas} responde \textbf{201}, porque
+crea un recurso nuevo con identificador propio, y no 200, que solo indicaría
+una operación correcta sin creación.
+
+Los errores se clasifican según su causa. \textbf{400} indica datos inválidos:
+campos obligatorios ausentes, un identificador mal formado o un intervalo
+cuyo fin no es posterior al inicio. \textbf{401} indica un token ausente,
+inválido o expirado. \textbf{404} se usa en las operaciones por identificador
+cuando la reserva no existe. \textbf{500} cubre fallos inesperados del
+servicio, sin exponer detalles internos. Se añaden dos códigos propuestos en el
+modelo de comunicación del PFC: \textbf{409}, cuando el intervalo solicitado se
+solapa con una reserva o un bloqueo vigente (HU-06), y \textbf{503}, cuando
+Identidad o Laboratorios no responden; en ese caso la operación no se ejecuta,
+conforme a ADR-001.
+
+Todas las operaciones reutilizan el esquema común \texttt{Error}, con los
+campos \texttt{codigo} (identificador estable, p.\,ej.
+\texttt{RESERVA\_NO\_ENCONTRADA}), \texttt{mensaje} (texto seguro, sin trazas
+ni datos internos), \texttt{correlacionId} (permite rastrear la solicitud en
+los registros) y \texttt{detalles}, opcional, que lista campo y motivo en los
+errores de validación. Así, el cliente procesa cualquier error del mismo modo.
+
+Las rutas protegidas declaran el esquema \texttt{bearerAuth} (HTTP Bearer con
+formato JWT). El cliente envía el token emitido por Identidad y Académico en
+la cabecera \texttt{Authorization: Bearer <token>}. El identificador del
+docente que crea la reserva se obtiene del token y no del cuerpo de la
+solicitud, lo que impide registrar reservas a nombre de otro usuario.
