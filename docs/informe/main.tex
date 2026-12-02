@@ -1,0 +1,30 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{lmodern,tabularx,booktabs,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\pendiente}[1]{\textcolor{red!80!black}{\textbf{Pendiente:} #1}}
+\newcommand{\responsable}[1]{\textcolor{red!80!black}{\textit{Responsable de redacción: #1.}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Nixon: consolidar y compilar. Mantener 1--2 páginas; eliminar las notas
+% rojas cuando el contenido real esté completo. No agregar portada separada.
+\begin{document}
+\begin{center}
+{\large\bfseries GA-TL-04 — Diseño y documentación del API REST con OpenAPI}\\
+Universidad Técnica Estatal de Quevedo — Ingeniería de Software\\
+Grupo EHPT · Semana 6 · CLAB — Reservas y Agenda
+\end{center}
+\section{Justificación de las decisiones de diseño}
+\input{secciones/decisiones-rest}
+\input{secciones/decisiones-http}
+\section{Trazabilidad de endpoints y requisitos}
+\input{secciones/trazabilidad}
+\section{Aportes de los integrantes}
+\input{secciones/aportes}
+\section{Declaración de uso de inteligencia artificial}
+\input{secciones/uso-ia}
+\end{document}
